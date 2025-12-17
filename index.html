@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rekelunsj om bord ⚓🦐</title>
+  <meta name="description" content="Invitasjon til rekelunsj i båt – valgfri havn. Litt tull, mye reker." />
+  <style>
+    :root{
+      --bg:#071827;
+      --card:#0c2438;
+      --ink:#eaf4ff;
+      --muted:#b8d4ee;
+      --accent:#5ddcff;
+      --accent2:#ffd36f;
+      --ok:#7CFFB2;
+      --danger:#ff7c9c;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 600px at 20% 0%, #0b3858 0%, transparent 60%),
+        radial-gradient(900px 500px at 80% 10%, #2b1b52 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg), #03101b 80%);
+      min-height:100vh;
+      padding:32px 16px 60px;
+    }
+    .wrap{max-width:920px;margin:0 auto}
+    .hero{
+      display:flex; gap:18px; align-items:center; justify-content:space-between;
+      margin-bottom:18px;
+    }
+    .badge{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:10px 14px;border:1px solid rgba(93,220,255,.35);
+      border-radius:999px;background:rgba(12,36,56,.65);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      font-weight:600;
+    }
+    .title{
+      font-size: clamp(34px, 4.4vw, 56px);
+      line-height:1.05;
+      letter-spacing:-.02em;
+      margin:10px 0 8px;
+    }
+    .subtitle{
+      color:var(--muted);
+      font-size: clamp(14px, 1.8vw, 18px);
+      margin:0 0 16px;
+    }
+    .card{
+      background:rgba(12,36,56,.78);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:20px;
+      padding:22px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.35);
+      backdrop-filter: blur(8px);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:16px;
+      margin-top:16px;
+    }
+    @media (max-width: 860px){
+      .grid{grid-template-columns:1fr}
+      .hero{flex-direction:column;align-items:flex-start}
+    }
+    .kv{
+      display:grid;
+      grid-template-columns: 140px 1fr;
+      gap:10px 14px;
+      padding:14px;
+      border-radius:16px;
+      background:rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .k{color:var(--muted); font-weight:700}
+    .v{font-weight:650}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.18);
+      color:var(--ink);
+      font-weight:650;
+      white-space:nowrap;
+    }
+    .pill small{color:var(--muted); font-weight:700}
+    .list{
+      margin:0; padding-left:18px; color:var(--muted);
+      line-height:1.5;
+    }
+    .kv input{
+      width:100%;
+      padding:8px 10px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,.06);
+      background: rgba(0,0,0,.12);
+      color:inherit;
+      outline:none;
+    }
+    .cta{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;
+    }
+    button, a.btn{
+      appearance:none;
+      border:1px solid rgba(255,255,255,.18);
+      background: linear-gradient(180deg, rgba(93,220,255,.18), rgba(0,0,0,.10));
+      color:var(--ink);
+      padding:10px 14px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:750;
+      text-decoration:none;
+    }
+    button:hover, a.btn:hover{border-color:rgba(93,220,255,.55)}
+    .note{
+      margin-top:14px;
+      padding:14px;
+      border-radius:16px;
+      border:1px dashed rgba(255,211,111,.55);
+      background: rgba(255,211,111,.08);
+      color: var(--ink);
+    }
+    .footer{
+      margin-top:16px;
+      color:rgba(184,212,238,.85);
+      font-size:13px;
+      text-align:center;
+    }
+    .stamp{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      border:2px solid rgba(124,255,178,.55);
+      color:var(--ok);
+      padding:8px 12px;
+      border-radius:14px;
+      transform: rotate(-2deg);
+      font-weight:900;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      margin-top:10px;
+    }
+    .tiny{
+      color:rgba(184,212,238,.8);
+      font-size:12px;
+    }
+    .divider{
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(93,220,255,.55), transparent);
+      margin:14px 0;
+    }
+    .emoji{filter: drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="badge"><span class="emoji">⚓</span> Kapteinens Offisielle Innkalling <span class="emoji">🦐</span></div>
+        <h1 class="title">Rekelunsj om bord!</h1>
+        <p class="subtitle">
+          En uformell samling der vi spiser reker, kaster skall, og later som planlegging var en del av opplegget.
+        </p>
+        <div class="stamp">Godkjent av sjøsprøyt</div>
+      </div>
+
+      <div class="card" style="min-width:260px">
+        <div class="pill">👤 <span id="hostName">Peder</span> <small>– Kaptein</small></div>
+        <div class="divider"></div>
+        <div class="pill">📍 <span id="harbor">Valgfri havn</span></div>
+        <div style="height:10px"></div>
+        <div class="pill">🕛 <span id="time">[Dato / klokkeslett]</span></div>
+        <div style="height:12px"></div>
+        <div class="tiny">PS: Hvis båten driver, er det “en del av konseptet”.</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2 style="margin:0 0 10px">Praktisk info (sånn cirka)</h2>
+        <div class="kv">
+          <div class="k">🍤 Meny</div>
+          <div class="v">Reker, loff, majones – og selvtillit</div>
+
+          <div class="k">👕 Antrekk</div>
+          <div class="v">Sommerlig. Hvite bukser: på eget ansvar.</div>
+
+          <div class="k">🌦️ Vær</div>
+          <div class="v">Ingen garanti. Skyldes vær, vind og kapteinens optimisme.</div>
+
+          <div class="k">🧻 Utstyr</div>
+          <div class="v">Servietter finnes. (Vi håper.)</div>
+
+          <div class="k">⚓ Regler</div>
+          <div class="v">1) Kos deg. 2) Ikke mat måkene. 3) Lat som vi kan sjøveis vikeplikt.</div>
+        </div>
+
+        <div class="note">
+          <b>Ta med:</b> godt humør. <br/>
+          <b>Valgfritt:</b> noe godt å drikke / en liten dessert / en venn som kan åpne reker uten å se redd ut.
+        </div>
+
+        <div style="margin-top:12px">
+          <form id="editForm" class="kv" onsubmit="return false;">
+            <div class="k">📍 Havn</div>
+            <div class="v"><input id="formHarbor" type="text" placeholder="Skriv inn havn" /></div>
+
+            <div class="k">🕛 Tid</div>
+            <div class="v"><input id="formTime" type="datetime-local" /></div>
+
+            <div style="grid-column:2; display:flex; justify-content:flex-end;">
+              <button id="updateBtn" type="button">Oppdater invitasjon</button>
+            </div>
+          </form>
+        </div>
+        <div class="cta" style="margin-top:12px">
+          <a class="btn" id="rsvpBtn" href="#">RSVP</a>
+          <a class="btn" id="downloadIcs" href="#" download="rekelunsj.ics">Legg til i kalender</a>
+        </div>
+        <div class="tiny" style="margin-top:10px">
+          Tips: Du kan fylle inn havn/tid via URL: <code>?havn=Aker%20Brygge&tid=L%C3%B8rdag%2014:00</code>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 10px">Agenda (ambisiøs)</h2>
+        <ul class="list">
+          <li>0–10 min: “Vi finner en plass” (aka tøying av tålmodighet)</li>
+          <li>10–20 min: “Vi rigger opp” (aka hvor er majonesen?)</li>
+          <li>20–60 min: Rekekjør 🦐🦐🦐</li>
+          <li>60+ min: Historier som blir bedre for hver gang de fortelles</li>
+        </ul>
+
+        <div class="divider"></div>
+
+        <h3 style="margin:0 0 10px">RSVP</h3>
+        <p class="subtitle" style="margin:0">
+          Svar til kapteinen: ved å klikke på <strong>RSVP</strong>-knappen. Dette sender en epost til kapteinen med dine detaljer.<br>
+          Du kan også legge til arrangementet i din egen kalender ved å bruke <strong>Legg til i kalender</strong>-knappen.
+        </p>
+
+        <div class="divider"></div>
+        <b>Ansvarsfraskrivelse:</b>
+        <ul class="list tiny">
+          <li> Rekeskall kan føre til latter, kliss og plutselige vennskap.</li>
+          <li>Kapteinen fraskriver seg alt ansvar for solbrenthet, sjøsyke eller tap av reker til ivrige måker.</li>
+          <li>Valg av havn og tidspunkt er opp til deltakerne – kapteinen tar ingen ansvar for værforhold eller andre uforutsette hendelser.</li>
+          <li>Deltakelse skjer på eget ansvar. Nyt reker med måte!</li>
+        </ul>
+        <p class="tiny">NB: havn må være i oslo fjord for at kapteinen skal godkjenne, og må sendes inn minst 1 månded før arrangementet.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      ⚓🦐 Laget med kjærlighet, saltvann, ai og middels planlegging.
+    </div>
+  </div>
+
+  <script>
+    // Read params: ?navn=...&havn=...&tid=...
+    const params = new URLSearchParams(location.search);
+    const navn = params.get("navn");
+    const havn = params.get("havn");
+    const tid  = params.get("tid");
+
+    const hostEl = document.getElementById("hostName");
+    const harborEl = document.getElementById("harbor");
+    const timeEl = document.getElementById("time");
+
+    if (navn) hostEl.textContent = navn;
+    if (havn) {
+      if (harborEl.tagName === 'INPUT') harborEl.value = decodeURIComponent(havn);
+      else harborEl.textContent = decodeURIComponent(havn);
+    }
+    if (tid) {
+      if (timeEl.tagName === 'INPUT') timeEl.value = decodeURIComponent(tid);
+      else timeEl.textContent = decodeURIComponent(tid);
+    }
+
+    // helper to get text/value from either span or input
+    const getVal = (el) => el ? (el.tagName === 'INPUT' ? el.value : el.textContent) : '';
+
+        function updateLinks(){
+      const subject = "Invitasjon: Rekelunsj om bord ⚓🦐";
+
+      // Build a URL with current harbor/time params so the link in the email is filled
+      const outParams = new URLSearchParams();
+      const hv = getVal(harborEl).trim();
+      if (hv) outParams.set('havn', hv);
+      const ft = document.getElementById('formTime');
+      const tidParam = (ft && ft.value) ? ft.value : getVal(timeEl);
+      if (tidParam) outParams.set('tid', tidParam);
+      const filledUrl = outParams.toString() ? `${location.origin}${location.pathname}?${outParams.toString()}` : `${location.origin}${location.pathname}`;
+      try { history.replaceState(null, '', filledUrl); } catch(e){}
+
+      const body =
+    `Hei!
+
+    Din booking til rekelunsj er sendt til kapteinen.
+
+    Kaptein: ${hostEl.textContent}
+    Havn: ${getVal(harborEl)}
+    Tid: ${getVal(timeEl)}
+
+    Ta med godt humør – resten ordner havet og kapteinen.
+    Link: ${filledUrl}
+
+    PS: Hvis båten driver, er det med vilje.`;
+
+      const mailtoBase = 'mailto:kaptein@amplifire.no';
+      const mailto = `${mailtoBase}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const rsvp = document.getElementById("rsvpBtn");
+      if (rsvp) rsvp.setAttribute("href", mailto);
+
+      // generate ICS blob for download button only (do NOT include blob link in email)
+      const icsText =
+    `BEGIN:VCALENDAR
+    VERSION:2.0
+    PRODID:-//Rekelunsj//NO
+    CALSCALE:GREGORIAN
+    BEGIN:VEVENT
+    UID:${Date.now()}@rekelunsj
+    DTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").split(".")[0]}Z
+    SUMMARY:Rekelunsj om bord ⚓🦐
+    DESCRIPTION:Kaptein: ${hostEl.textContent}\\nHavn: ${getVal(harborEl)}\\nTid: ${getVal(timeEl)}\\n\\nTa med godt humør. Hvis båten driver, er det med vilje.\\n${filledUrl}
+    LOCATION:${getVal(harborEl)}
+    END:VEVENT
+    END:VCALENDAR`;
+
+      if (typeof _lastIcsUrl !== 'undefined' && _lastIcsUrl) { try { URL.revokeObjectURL(_lastIcsUrl); } catch(e){} }
+      const icsBlob = new Blob([icsText], { type: 'text/calendar;charset=utf-8' });
+      const icsUrl = URL.createObjectURL(icsBlob);
+      _lastIcsUrl = icsUrl;
+      const dl = document.getElementById('downloadIcs');
+      if (dl) { dl.setAttribute('href', icsUrl); dl.setAttribute('download', 'rekelunsj.ics'); }
+        }
+
+    // no copy/ics buttons — RSVP button uses mailto
+
+    updateLinks();
+
+    // wire up form inputs and update button
+    const formHarbor = document.getElementById('formHarbor');
+    const formTime = document.getElementById('formTime');
+    const updateBtn = document.getElementById('updateBtn');
+    if (formHarbor) formHarbor.value = getVal(harborEl) || '';
+
+    // try to prefill the datetime-local with an ISO value if possible
+    if (formTime && getVal(timeEl)) {
+      // try parse existing displayed time into a Date and set ISO for datetime-local
+      const parsed = new Date(getVal(timeEl));
+      if (!isNaN(parsed)) {
+        const pad = (n) => n.toString().padStart(2,'0');
+        const isoLocal = `${parsed.getFullYear()}-${pad(parsed.getMonth()+1)}-${pad(parsed.getDate())}T${pad(parsed.getHours())}:${pad(parsed.getMinutes())}`;
+        formTime.value = isoLocal;
+      }
+    }
+
+    updateBtn && updateBtn.addEventListener('click', () => {
+      const hv = formHarbor ? formHarbor.value.trim() : '';
+      const tm = formTime ? formTime.value : '';
+      if (hv) {
+        if (harborEl.tagName === 'INPUT') harborEl.value = hv;
+        else harborEl.textContent = hv;
+      }
+      if (tm) {
+        // formTime gives an ISO-local string (YYYY-MM-DDTHH:MM)
+        const d = new Date(tm);
+        const fmt = isNaN(d) ? tm : d.toLocaleString('no-NO', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+        if (timeEl.tagName === 'INPUT') timeEl.value = fmt;
+        else timeEl.textContent = fmt;
+      }
+      updateLinks();
+    });
+  </script>
+</body>
+</html>
