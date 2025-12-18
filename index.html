@@ -165,7 +165,7 @@
       <div>
         <div class="badge"><span class="emoji">⚓</span> Kapteinens Offisielle Innkalling <span class="emoji">🦐</span></div>
         <h1 class="title">Rekelunsj om bord!</h1>
-        <p class="subtitle">
+        <p class="subtitle" id="mainSubtitle">
           En uformell samling der vi spiser reker, kaster skall, og later som planlegging var en del av opplegget.
         </p>
         <div class="stamp">Godkjent av sjøsprøyt</div>
@@ -269,6 +269,7 @@
     // Read params: ?navn=...&havn=...&tid=...
     const params = new URLSearchParams(location.search);
     const navn = params.get("navn");
+    const guestName = params.get("name");
     const havn = params.get("havn");
     const tid  = params.get("tid");
 
@@ -280,6 +281,16 @@
     if (havn) {
       if (harborEl.tagName === 'INPUT') harborEl.value = decodeURIComponent(havn);
       else harborEl.textContent = decodeURIComponent(havn);
+    }
+    // greet visitor if ?name= is provided
+    const mainSubtitle = document.getElementById('mainSubtitle');
+    if (guestName && mainSubtitle) {
+      try{
+        const decoded = decodeURIComponent(guestName);
+        mainSubtitle.textContent = `Hei ${decoded}! ${mainSubtitle.textContent}`;
+      } catch(e) {
+        mainSubtitle.textContent = `Hei ${guestName}! ${mainSubtitle.textContent}`;
+      }
     }
     if (tid) {
       if (timeEl.tagName === 'INPUT') timeEl.value = decodeURIComponent(tid);
@@ -293,16 +304,23 @@
       const subject = "Invitasjon: Rekelunsj om bord ⚓🦐";
 
       // Build a URL with current harbor/time params so the link in the email is filled
-      const outParams = new URLSearchParams();
+        const outParams = new URLSearchParams();
       const hv = getVal(harborEl).trim();
       if (hv) outParams.set('havn', hv);
       const ft = document.getElementById('formTime');
       const tidParam = (ft && ft.value) ? ft.value : getVal(timeEl);
       if (tidParam) outParams.set('tid', tidParam);
+        // preserve 'name' param if present so greeting persists in shared URL
+        if (typeof guestName !== 'undefined' && guestName) {
+          outParams.set('name', guestName);
+        }
       const filledUrl = outParams.toString() ? `${location.origin}${location.pathname}?${outParams.toString()}` : `${location.origin}${location.pathname}`;
       try { history.replaceState(null, '', filledUrl); } catch(e){}
 
-      const body =
+        // include greeting in email body if name provided
+        const greeting = (typeof guestName !== 'undefined' && guestName) ? `Hei ${guestName}!\n\n` : '';
+
+        const body =
     `Hei!
 
     Din booking til rekelunsj er sendt til kapteinen.
